@@ -103,6 +103,11 @@ vim.opt.scrolloff = 10
 vim.opt.hlsearch = true
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+vim.keymap.set({ 'n', 'x' }, '<leader>cc', ':CopilotChatToggle<CR>', { desc = 'Toggle Copilot Chat' })
+-- For copilot.vim
+vim.g.copilot_no_tab_map = true
+vim.keymap.set('i', '<S-Tab>', 'copilot#Accept("\\<S-Tab>")', { expr = true, replace_keycodes = false })
+
 vim.keymap.set('n', '<leader>sc', '<cmd>/^(<<<<<<<|>>>>>>>|=======)<CR>', { desc = '[S]earch for merge [c]onflict markers' })
 -- vim.keymap.set('n', ']m', '<cmd>/^(<<<<<<<|>>>>>>>|=======)<CR>', { desc = 'Search for [m]erge conflict markers' })
 
@@ -223,7 +228,7 @@ require('lazy').setup({
   {
     'github/copilot.vim',
     config = function()
-      vim.g.copilot_enabled = true
+      vim.g.copilot_enabled = false
     end,
   },
   {
@@ -484,7 +489,7 @@ require('lazy').setup({
           -- In this case, we create a function that lets us more easily define mappings specific
           -- for LSP related items. It sets the mode, buffer and description for us each time.
           local map = function(keys, func, desc)
-            vim.keymap.set('n', keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
+            vim.keymap.set({ 'n', 'x' }, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
           end
 
           -- Jump to the definition of the word under your cursor.
@@ -611,8 +616,8 @@ require('lazy').setup({
                 updateBuildConfiguration = 'interactive',
                 runtimes = {
                   {
-                    name = 'JavaSE-21',
-                    path = '/home/pthorin/.sdkman/candidates/java/current/',
+                    name = 'JavaSE-25',
+                    path = '/usr/lib/jvm/zulu25/',
                     default = true,
                   },
                 },
@@ -683,6 +688,10 @@ require('lazy').setup({
                 ['file:///home/pthorin/repos/pitson/cmd/json/schemas/service-info.json'] = 'service-info.y*ml',
                 ['file:///home/pthorin/repos/pitson/cmd/json/schemas/ucp-system.json'] = 'systems/*/ucp-system.y*ml',
                 ['file:///home/pthorin/repos/pitson/cmd/json/schemas/ucp-resources.json'] = 'config/environments/**/*.y*ml',
+                ['file:///home/pthorin/repos/volvoid-clients/clients/schema/canonical-client-config-v0.1.schema.json'] = {
+                  'clients/**/*.yaml',
+                  'clients/**/*.yml',
+                },
               },
             },
           },
@@ -875,16 +884,16 @@ require('lazy').setup({
       }
     end,
   },
-
+  -- { 'catppuccin/nvim', name = 'catppuccin', priority = 1000 },
   {
     'catppuccin/nvim',
     priority = 1000, -- Make sure to load this before all the other start plugins.
     name = 'catppuccin',
     init = function()
-      -- Load the colorscheme here.
-      -- Like many other themes, this one has different styles, and you could load
-      -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'catppuccin'
+      --     -- Load the colorscheme here.
+      --     -- Like many other themes, this one has different styles, and you could load
+      --     -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
+      vim.cmd.colorscheme 'catppuccin-mocha'
 
       -- You can configure highlights by doing something like:
       vim.cmd.hi 'Comment gui=none'
@@ -936,7 +945,7 @@ require('lazy').setup({
       end
 
       -- ... and there is more!
-      --  Check out: https://github.com/echasnovski/mini.nvim
+      --  Check out: https://github.com/nvim-mini/mini.statusline
     end,
   },
   { -- Highlight, edit, and navigate code
