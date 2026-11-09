@@ -616,8 +616,8 @@ require('lazy').setup({
                 updateBuildConfiguration = 'interactive',
                 runtimes = {
                   {
-                    name = 'JavaSE-25',
-                    path = '/usr/lib/jvm/zulu25/',
+                    name = 'SdkMan Current JavaSE',
+                    path = '/home/pthorin/.sdkman/candidates/java/current/',
                     default = true,
                   },
                 },
