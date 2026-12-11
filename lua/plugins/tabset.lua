@@ -12,7 +12,7 @@ return {
           expandtab = false,
         },
         xml = {
-          tabwidth = 4,
+          tabwidth = 2,
           expandtab = true,
         },
         {

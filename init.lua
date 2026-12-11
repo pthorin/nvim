@@ -92,6 +92,7 @@ vim.opt.inccommand = 'split'
 
 -- Show which line your cursor is on
 vim.opt.cursorline = true
+vim.opt.cursorcolumn = true
 
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.scrolloff = 10
@@ -108,7 +109,7 @@ vim.keymap.set({ 'n', 'x' }, '<leader>cc', ':CopilotChatToggle<CR>', { desc = 'T
 vim.g.copilot_no_tab_map = true
 vim.keymap.set('i', '<S-Tab>', 'copilot#Accept("\\<S-Tab>")', { expr = true, replace_keycodes = false })
 
-vim.keymap.set('n', '<leader>sc', '<cmd>/^(<<<<<<<|>>>>>>>|=======)<CR>', { desc = '[S]earch for merge [c]onflict markers' })
+vim.keymap.set('n', '<leader>sc', '<cmd>/\\(\\_^<<<<<<<\\|\\_^>>>>>>>\\|\\_^=======\\)<CR>', { desc = '[S]earch for merge [c]onflict markers' })
 -- vim.keymap.set('n', ']m', '<cmd>/^(<<<<<<<|>>>>>>>|=======)<CR>', { desc = 'Search for [m]erge conflict markers' })
 
 -- copy / paste
@@ -121,8 +122,12 @@ vim.keymap.set('v', '<leader>P', '"+P', { desc = 'Visual [P]aste from clipboard'
 vim.keymap.set('n', 'Y', 'y$', { desc = 'Yank to end of line' })
 
 -- Diagnostic keymaps
-vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { desc = 'Go to previous [D]iagnostic message' })
-vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { desc = 'Go to next [D]iagnostic message' })
+vim.keymap.set('n', '[d', function()
+  vim.diagnostic.jump { count = -1, float = true }
+end, { desc = 'Go to previous [D]iagnostic message' })
+vim.keymap.set('n', ']d', function()
+  vim.diagnostic.jump { count = 1, float = true }
+end, { desc = 'Go to next [D]iagnostic message' })
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Show diagnostic [E]rror messages' })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
@@ -768,6 +773,7 @@ require('lazy').setup({
         html = { 'prettier' },
         markdown = { 'prettier' },
         graphql = { 'prettier' },
+        cs = { 'csharpier' },
       },
     },
   },
